@@ -61,3 +61,13 @@ h1, h2, h3 {
   background: #C9A962;
   border-radius: 3px;
 }
+
+/* Dropdowns: light background + dark text so options are visible */
+select {
+  background-color: #F8F5F0;
+  color: #1a1a1a;
+}
+select option {
+  background-color: #F8F5F0;
+  color: #1a1a1a;
+}

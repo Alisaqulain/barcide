@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import { placeOrder as apiPlaceOrder } from '@/lib/ordersApi';
 import { saveOrder } from '@/lib/orders';
 
 const CartContext = createContext(null);
@@ -63,14 +64,20 @@ export function CartProvider({ children, tableNumber }) {
     return cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
   }, [cart]);
 
-  const placeOrder = useCallback(() => {
+  const TAX_RATE = 0.05;
+
+  const placeOrder = useCallback(async () => {
     if (!tableNumber || cart.length === 0) return null;
-    const total = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
-    const order = saveOrder({
+    const subtotal = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
+    const tax = Math.round(subtotal * TAX_RATE);
+    const total = subtotal + tax;
+    const payload = {
       tableNumber: String(tableNumber),
       items: cart.map(({ id, name, price, quantity }) => ({ id, name, price, quantity })),
       total,
-    });
+    };
+    let order = await apiPlaceOrder(payload);
+    if (!order) order = saveOrder(payload);
     clearCart();
     setOrderPlaced({ tableNumber: String(tableNumber), orderId: order.id });
     return order;
