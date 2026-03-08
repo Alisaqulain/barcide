@@ -20,10 +20,10 @@ function MenuContent({ tableNumber }) {
   return (
     <>
       <Header showTable={!!ctxTable} tableNumber={ctxTable} />
-      <main className="max-w-6xl mx-auto px-4 py-6 pb-24">
+      <main className="max-w-6xl mx-auto px-4 py-6 pb-28 safe-area-padding">
         {itemsByCategory.map(({ category, items }) => (
-          <section key={category} className="mb-12">
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-charcoal mb-6 border-b border-gold/30 pb-2">
+          <section key={category} className="mb-14">
+            <h2 className="font-display text-2xl md:text-3xl font-semibold text-charcoal mb-6 border-b-2 border-gold/40 pb-2">
               {category}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
